@@ -41,6 +41,14 @@ header.balk{position:sticky;top:0;z-index:20;background:#0e172b;color:#f1e3bf;bo
 .rollen .rol.j{background:#14345c;border-color:#6fa3e0}
 .rollen .rol b{font-weight:700}
 .rollen .rol span{opacity:.88}
+.rollen .stadregel{flex-basis:100%;background:#2a3a5f;border-left:6px solid var(--oker);border-radius:5px;padding:4px 10px;color:#f1e3bf}
+.knop.zeker,.hintknop.zeker{background:var(--witsen)!important;color:#fff!important;border-color:var(--witsen)!important;animation:plop .5s}
+.optie.gekozen{border-color:var(--oker);background:#fff6dc;box-shadow:0 0 0 2px var(--oker)}
+.jaarknoppen button.gekozen{border-color:var(--oker);background:#fff6dc;box-shadow:0 0 0 2px var(--oker);font-weight:700}
+.begrip{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #b9a988;border-radius:6px;padding:7px 12px;margin:5px 0;font-size:17px}
+.begrip.ja{border-color:var(--goed);background:var(--goed-l)}
+.begrip b{font-family:"Source Sans 3",sans-serif;white-space:nowrap}
+.hintlijst .hint{margin:6px 0}
 nav.levels{display:flex;gap:4px;padding:7px 14px;background:#101b33;overflow-x:auto}
 nav.levels span{flex:1;min-width:90px;text-align:center;border:1px solid #33456e;color:#9fb0d3;
   font-family:"Source Sans 3",sans-serif;font-size:14px;padding:3px 6px;border-radius:4px;white-space:nowrap}
@@ -246,7 +254,7 @@ const SB_KEY = "sb_publishable_r82GXeWz7ncwlXI1kRR5_A_d5pXpYE3";
 const KLASSEN = ["6V.GS1","6V.GS2","6V.GS3"];
 const klasLabel = k => k.toLowerCase().replace("6v.","6v.");
 const RANGLIJST_UREN = 12;
-const SLEUTEL = "twee-levens-een-stad-v1";
+const SLEUTEL = "twee-levens-een-stad-v2";
 
 const LEVELS = [
   {naam:"Opkomst", periode:"1050–1302", icoon:"📜", privilege:"Stadsrecht"},
@@ -503,15 +511,33 @@ const SCHRIJF = {
   criteria:["Je laat zien dat zuidelijke steden (bv. Gent, Brugge) tot ca. 1500 het meest zelfstandig waren, met een concreet voorbeeld.",
             "Je legt uit dat de centralisatie door Bourgondiërs/Habsburgers in het zuiden de zelfstandigheid inperkte, met een concreet voorbeeld (bv. Gent 1540, Antwerpen 1585).",
             "Je laat zien dat noordelijke steden (bv. Amsterdam) in de Republiek zelfstandig bleven door regenten/particularisme."]},
- s2:{ titel:"Particularisme: vloek of zegen?",
-  vraag:"Leg uit hoe het particularisme van de steden in de 15e en 16e eeuw een bron van conflict met de vorsten was, en in de 17e eeuw juist een voorwaarde voor de bloei van de Republiek.",
-  model:"In de 15e en 16e eeuw wilden de Bourgondische hertogen en daarna de Habsburgers (Karel V, Filips II) het bestuur, de rechtspraak en de belastingen centraliseren. Steden als Gent en Brugge verdedigden hun privileges, wat leidde tot opstanden en uiteindelijk tot de Nederlandse Opstand. In de Republiek ontbrak zo'n centrale vorst: steden en gewesten bleven zelfstandig en werden bestuurd door regenten, die zelf kooplieden waren. Zij voerden beleid in het belang van de handel (oorlogseconomie, gewetensvrijheid die migranten en kapitaal aantrok), en dat zagen de regenten als voorwaarde voor welvaart.",
+ s2:{ titel:"Zelfstandige steden: vloek of zegen?",
+  vraag:"Leg uit hoe de wens van steden om zelfstandig te blijven in de 15e en 16e eeuw een bron van conflict met de vorsten was, en in de 17e eeuw juist een voorwaarde voor de bloei van de Republiek.",
+  begrippen:[
+    {naam:"particularisme", omschr:"Het streven van steden en gewesten om hun eigen rechten en zelfstandigheid te verdedigen tegenover een centraal gezag.", stam:["particularis"]},
+    {naam:"centralisatie", omschr:"Het streven van een vorst om bestuur, rechtspraak en belastingen vanuit één centraal punt te regelen.", stam:["centralis","gecentralis"]},
+    {naam:"privileges / stadsrechten", omschr:"Bijzondere voorrechten van een stad, zoals een eigen bestuur, eigen rechtspraak en het recht om tol en belasting te heffen.", stam:["privilege","stadsrecht","voorrecht"]},
+    {naam:"regenten", omschr:"De kleine groep rijke families die in de 17e eeuw de steden en gewesten van de Republiek bestuurde.", stam:["regent"]},
+    {naam:"stadhouder", omschr:"De hoogste ambtsdrager van een gewest. In de Republiek moest hij de vrijheden van steden en gewesten respecteren.", stam:["stadhouder"]},
+    {naam:"oorlogseconomie", omschr:"Handel die de strijd tegen de Habsburgers betaalde en tegelijk de handelspositie van de vijand verzwakte.", stam:["oorlogseconomie"]},
+    {naam:"gewetensvrijheid", omschr:"Het recht om zelf je geloof te kiezen zonder daarvoor vervolgd te worden. Dat trok migranten en kapitaal naar de Republiek.", stam:["gewetensvrijheid","godsdienstvrijheid"]},
+    {naam:"stapelmarkt", omschr:"Een centrale markt waar goederen uit de hele wereld werden opgeslagen en verhandeld. Amsterdam nam deze functie na 1585 over van Antwerpen.", stam:["stapelmarkt"]}],
+  model:"In de 15e en 16e eeuw voerden de Bourgondische hertogen en daarna de Habsburgers (Karel V, Filips II) een politiek van <b>centralisatie</b>: zij wilden bestuur, rechtspraak en belastingen vanuit één centrum regelen. Steden als Gent en Brugge verdedigden hun <b>privileges</b> (<b>particularisme</b>), wat leidde tot opstanden en uiteindelijk tot de Nederlandse Opstand. In de Republiek ontbrak zo'n centrale vorst: steden en gewesten bleven zelfstandig en werden bestuurd door <b>regenten</b>, die zelf kooplieden waren; ook de <b>stadhouder</b> moest hun vrijheden respecteren. Daardoor konden zij beleid voeren in het belang van de handel: een <b>oorlogseconomie</b> en <b>gewetensvrijheid</b>, die migranten en kapitaal aantrok. Zo werd Amsterdam de <b>stapelmarkt</b> van Europa.",
   criteria:["Conflict: vorsten (Bourgondiërs/Habsburgers) wilden centraliseren (bestuur, rechtspraak, belasting), steden verdedigden hun privileges → opstand.",
             "Republiek: steden en gewesten bleven zelfstandig, bestuurd door regenten; de stadhouder moest die vrijheden respecteren.",
             "Verband met bloei: kooplieden-bestuurders voerden beleid in het belang van de handel (bv. oorlogseconomie, gewetensvrijheid, geen vorst die handel belastte)."]},
  s3:{ titel:"Witsen en Jansen in 1672",
-  vraag:"Leg uit waarom het gemeen zich na 1650 steeds Oranjegezinder opstelde. Gebruik in je antwoord de begrippen <b>mercantilisme</b> en <b>oligarchisering</b>.",
-  model:"Na 1648 voerden Engeland en Frankrijk een mercantilistisch beleid (bv. de Akte van Navigatie, hoge invoerheffingen), waardoor de handel van de Republiek leed en er voor het gemeen minder werk was. Tegelijk trokken veel regenten zich terug uit de handel, leenden hun geld uit en verdeelden de ambten onderling (oligarchisering): het gemeen, dat al minder van de Gouden Eeuw had geprofiteerd, voelde zich buitengesloten. Het gemeen zocht daarom steun bij de Oranjes als tegenwicht tegen de staatsgezinde regenten zoals Johan de Witt; in het Rampjaar 1672 kwam die woede tot uitbarsting.",
+  vraag:"Leg uit waarom gewone Amsterdammers zoals Jansen na 1650 steeds meer steun zochten bij de prins van Oranje, en waarom dat in 1672 tot uitbarsting kwam.",
+  begrippen:[
+    {naam:"mercantilisme", omschr:"Beschermend handelsbeleid waarmee een staat de eigen handel en nijverheid bevoordeelt, bijvoorbeeld met hoge invoerheffingen.", stam:["mercantilis"]},
+    {naam:"oligarchisering", omschr:"Het proces waarbij de macht in handen komt van een steeds kleinere, gesloten groep families.", stam:["oligarch"]},
+    {naam:"regenten", omschr:"De kleine groep rijke families die in de 17e eeuw de steden en gewesten van de Republiek bestuurde.", stam:["regent"]},
+    {naam:"gemeen", omschr:"De ambachtslieden en loonarbeiders in de stad, die geen bestuursmacht hadden.", exact:["gemeen"]},
+    {naam:"Oranjegezind", omschr:"Aanhanger van een sterke rol voor de prins van Oranje als stadhouder.", stam:["oranjegezind","orangist"]},
+    {naam:"staatsgezind", omschr:"Aanhanger van een Republiek die door de regenten wordt bestuurd, zonder (sterke) stadhouder, zoals Johan de Witt.", stam:["staatsgezind"]},
+    {naam:"stadhouder", omschr:"De hoogste ambtsdrager van een gewest; in 1672 kreeg Willem III deze functie.", stam:["stadhouder"]},
+    {naam:"rentenier", omschr:"Iemand die leeft van de rente op uitgeleend geld, in plaats van zelf handel te drijven.", stam:["rentenier"]}],
+  model:"Na 1648 voerden Engeland en Frankrijk een beleid van <b>mercantilisme</b> (bv. de Akte van Navigatie, hoge invoerheffingen), waardoor de handel van de Republiek leed en er voor het <b>gemeen</b> minder werk was. Tegelijk trokken veel <b>regenten</b> zich terug uit de handel, werden <b>rentenier</b> en verdeelden de ambten onderling (<b>oligarchisering</b>). Daardoor voelde het gemeen, dat al minder van de Gouden Eeuw had geprofiteerd, zich buitengesloten. Het werd steeds <b>Oranjegezind</b>: een sterke <b>stadhouder</b> moest een tegenwicht vormen tegen <b>staatsgezinde</b> regenten zoals Johan de Witt. Toen de Republiek in het Rampjaar 1672 werd aangevallen, kwam die woede tot uitbarsting.",
   criteria:["Mercantilisme: Engeland/Frankrijk beschermden hun eigen handel, waardoor de handel van de Republiek en het werk voor het gemeen afnam.",
             "Oligarchisering: regenten sloten zich af, verdeelden de ambten onderling en trokken zich terug uit de handel; het gemeen profiteerde minder.",
             "Oranjegezind: het gemeen zag in een sterke stadhouder (Oranje) een tegenwicht tegen de staatsgezinde regenten (De Witt); dit kwam tot uitbarsting in 1672."]}
@@ -519,22 +545,22 @@ const SCHRIJF = {
 
 /* ===================== INHOUD: FINALE ===================== */
 const GRAFIEKVRAGEN = [
- {id:"a", vraag:"Bij welke gebeurtenis was de patriciër/regent tevreden, maar het gemeen ontevreden?", goed:["e5","e8","e12"],
+ {id:"a", vraag:"Bij welke gebeurtenis was de patriciër/regent tevreden, maar het gemeen ontevreden?", goed:["e5","e8","e12"], hint:"Zoek in de grafiek een gebeurtenis waar de rode zone duidelijk boven de nullijn ligt en de blauwe zone (bijna) helemaal eronder.",
   uitleg:"Bijvoorbeeld de 15e eeuw (bonum commune: de elite als weldoener, het gemeen als ‘lui’ weggezet), 1566–1568 (Opstand verdedigt privileges, gemeen draagt de lasten) of 1650–1670 (regenten als renteniers, minder werk)."},
- {id:"b", vraag:"Bij welke gebeurtenis was het gemeen tevreden, maar de patriciër/regent ontevreden?", goed:["e2","e13"],
+ {id:"b", vraag:"Bij welke gebeurtenis was het gemeen tevreden, maar de patriciër/regent ontevreden?", goed:["e2","e13"], hint:"Nu andersom: zoek een gebeurtenis waar de blauwe zone boven de nullijn reikt en de rode zone eronder ligt. Wie won er macht in de stad?",
   uitleg:"Vooral 1302: het gemeen versloeg patriciërs en ridders. Ook 1672 is verdedigbaar: het Oranjegezinde gemeen zag de val van De Witt als afrekening met de regenten."},
- {id:"c", vraag:"Bij welke gebeurtenis waren zij allebei tevreden?", goed:["e3","e9","e11"],
+ {id:"c", vraag:"Bij welke gebeurtenis waren zij allebei tevreden?", goed:["e3","e9","e11"], hint:"Zoek een gebeurtenis waar de rode én de blauwe zone allebei boven de nullijn liggen.",
   uitleg:"Bijvoorbeeld de beurs in Brugge (meer bedrijvigheid), 1585 (kapitaal en werk naar Holland) of 1648 (vrede en erkenning)."}
 ];
 const KA = [
- {code:"4a", t:"De opkomst van handel en ambacht die de basis legde voor het herleven van een agrarisch-urbane samenleving", goed:["e1","e3"]},
- {code:"4b", t:"De opkomst van de stedelijke burgerij en de toenemende zelfstandigheid van steden", goed:["e1","e2","e5"]},
- {code:"4e", t:"Het begin van staatsvorming en centralisatie", goed:["e6","e7"]},
- {code:"5d", t:"De protestantse reformatie die de splitsing van de christelijke kerk in West-Europa tot gevolg had", goed:["e8"]},
- {code:"5e", t:"Het conflict in de Nederlanden dat resulteerde in de stichting van een Nederlandse staat", goed:["e8","e9","e11"]},
- {code:"6c", t:"Wereldwijde handelscontacten, handelskapitalisme en het begin van een wereldeconomie", goed:["e10"]},
- {code:"6b", t:"De bijzondere plaats in staatkundig opzicht en de bloei in economisch en cultureel opzicht van de Nederlandse Republiek", goed:["e9","e11","e13"]},
- {code:"6a", t:"Het streven van vorsten naar absolute macht", goed:["e12","e13"]}
+ {code:"4a", t:"De opkomst van handel en ambacht die de basis legde voor het herleven van een agrarisch-urbane samenleving", goed:["e1","e3"], hint:"Zoek een gebeurtenis over nijverheid of handel in de middeleeuwse stad."},
+ {code:"4b", t:"De opkomst van de stedelijke burgerij en de toenemende zelfstandigheid van steden", goed:["e1","e2","e5"], hint:"Zoek een gebeurtenis waarin kooplieden of ambachtslieden zelf macht krijgen in de stad."},
+ {code:"4e", t:"Het begin van staatsvorming en centralisatie", goed:["e6","e7"], hint:"Zoek een gebeurtenis waarin een vorst meer grip probeert te krijgen op bestuur, rechtspraak of belastingen."},
+ {code:"5d", t:"De protestantse reformatie die de splitsing van de christelijke kerk in West-Europa tot gevolg had", goed:["e8"], hint:"Bij welke gebeurtenis speelt het protestantse geloof een hoofdrol?"},
+ {code:"5e", t:"Het conflict in de Nederlanden dat resulteerde in de stichting van een Nederlandse staat", goed:["e8","e9","e11"], hint:"Zoek een gebeurtenis uit de strijd van de Nederlanden tegen Spanje: het begin, een keerpunt of het einde."},
+ {code:"6c", t:"Wereldwijde handelscontacten, handelskapitalisme en het begin van een wereldeconomie", goed:["e10"], hint:"Welke gebeurtenis gaat over handel met de andere kant van de wereld?"},
+ {code:"6b", t:"De bijzondere plaats in staatkundig opzicht en de bloei in economisch en cultureel opzicht van de Nederlandse Republiek", goed:["e9","e11","e13"], hint:"Zoek een gebeurtenis die laat zien hoe de Republiek ontstond, opbloeide of haar bijzondere bestuur liet zien."},
+ {code:"6a", t:"Het streven van vorsten naar absolute macht", goed:["e12","e13"], hint:"Denk aan Lodewijk XIV en de grote buurlanden: wanneer kreeg de Republiek last van hun beleid of hun legers?"}
 ];
 
 /* ===================== STAPPEN ===================== */
@@ -555,7 +581,7 @@ const STAPPEN = [
  {id:"e10", lv:4, type:"event", max:7}, {id:"e11", lv:4, type:"event", max:7}, {id:"e12", lv:4, type:"event", max:7}, {id:"e13", lv:4, type:"event", max:7},
  {id:"end4", lv:4, type:"end", max:0},
  {id:"f1", lv:5, type:"graph", max:6},
- {id:"f2", lv:5, type:"ka", max:8},
+ {id:"f2", lv:5, type:"ka", max:16},
  {id:"s2", lv:5, type:"write", data:SCHRIJF.s2, max:6},
  {id:"s3", lv:5, type:"write", data:SCHRIJF.s3, max:6},
  {id:"eind", lv:5, type:"overzicht", max:0}
@@ -571,9 +597,11 @@ const R = id => (S.res[id] ||= {});
 
 function score(){
   let n=0;
-  for(const id in S.res){ const r=S.res[id]; if(r.klaar) n+=r.punten||0; if(r.hint) n-=1; }
+  for(const id in S.res) n+=netto(S.res[id]);
   return Math.max(0,n);
 }
+/* punten van één stap, min de hints (losse hint = 1, begrip-hints = 1 per stuk) */
+function netto(r){ return r ? (r.klaar?(r.punten||0):0)-(r.hint?1:0)-(r.hints||0) : 0; }
 function teHalen(){ return STAPPEN.filter(s=>S.res[s.id]?.klaar).reduce((t,s)=>t+s.max,0); }
 function levelKlaar(lv){ return STAPPEN.filter(s=>s.lv===lv).every(s=>s.type==="overzicht"||S.res[s.id]?.klaar); }
 function voortgang(){ let n=0; for(let i=0;i<LEVELS.length;i++) if(levelKlaar(i)) n=i+1; else break; return n; }
@@ -598,6 +626,16 @@ function hussel(arr, seed){ const a=[...arr], r=rng(seed+(S.start||"")); for(let
 const gezicht = v => v<=-4?"😠":v<=-2?"🙁":v<0?"😕":v===0?"😐":v<=2?"🙂":v<=4?"😊":"😄";
 const teken = v => v>0?"+"+v:String(v);
 const inBand = (v,b) => v>=b[0] && v<=b[1];
+/* Knop die twee klikken vraagt: eerst "Zeker weten?", pas bij de tweede klik gebeurt het echt. */
+function zekerKnop(label, actie, {cls="knop", vraag="Zeker weten? Klik nog een keer", disabled=false}={}){
+  let scherp=false, t=null;
+  const b=el("button",{class:cls, disabled, onclick:()=>{
+    if(scherp){ clearTimeout(t); scherp=false; actie(); return; }
+    scherp=true; b.classList.add("zeker"); b.textContent="⚠️ "+(typeof vraag==="function"?vraag():vraag);
+    t=setTimeout(()=>{ scherp=false; b.classList.remove("zeker"); b.textContent=label; },6000);
+  }}, label);
+  return b;
+}
 function melding(t, ms=5000){ const m=el("div",{class:"melding"},t); document.body.append(m); setTimeout(()=>m.remove(),ms); }
 
 /* ===================== RANGLIJST (Supabase) ===================== */
@@ -680,6 +718,7 @@ function updateBalk(){
   if(vorigeScore!==null && sc>vorigeScore){ p.classList.remove("plop"); void p.offsetWidth; p.classList.add("plop"); }
   vorigeScore=sc;
   document.getElementById("rollen").innerHTML=
+    `<div class="stadregel">📍 <b>Beide personages wonen in Amsterdam, rond 1690.</b> <span>Vanuit Amsterdam kijken ze terug op zes eeuwen geschiedenis van álle steden in de Lage Landen.</span></div>`+
     `<div class="rol w">🔴 <b>${esc(S.naamW)} = Nicolaas Witsen</b> <span>· regent: rijke koopman en burgemeester. Denkt als de patriciër/elite.</span></div>`+
     `<div class="rol j">🔵 <b>${esc(S.naamJ)} = Cornelis Jansen</b> <span>· dagloner: sjouwer in de haven. Denkt als het gemeen.</span></div>`;
   document.getElementById("badges").textContent=LEVELS.filter((_,i)=>levelKlaar(i)).map(l=>l.icoon).join("");
@@ -704,7 +743,7 @@ function hintBlok(id, tekst){
   const r=R(id), wrap=el("div");
   const teken=()=>{ wrap.innerHTML="";
     if(r.hint) wrap.append(el("div",{class:"hint",html:"💡 "+esc(tekst)}));
-    else if(!r.klaar) wrap.append(el("button",{class:"hintknop",onclick:()=>{ r.hint=true; bewaar(); updateBalk(); teken(); }},"💡 Hint uit de syllabus (kost 1 punt)"));
+    else if(!r.klaar) wrap.append(zekerKnop("💡 Hint uit de syllabus (kost 1 punt)",()=>{ r.hint=true; bewaar(); updateBalk(); teken(); },{cls:"hintknop",vraag:"Hint kost 1 punt. Klik nog een keer"}));
   };
   teken(); return wrap;
 }
@@ -775,9 +814,9 @@ function toonCheck(stap){
       return lab;
     })),
     r.klaar ? el("div",{class:"fb "+(r.punten===4?"goed":"neutraal")},`${r.punten} van de 4 punten. Groen = goed aangevinkt, geel = gemist, rood = hoorde er niet bij.`)
-            : el("div",{class:"knoppen"}, el("button",{class:"knop",onclick:()=>{
+            : el("div",{class:"knoppen"}, zekerKnop("Controleer",()=>{
                 let p=0; d.opties.forEach((o,i)=>{ if(r.vinkjes[i]) p+=o.goed?1:-1; });
-                klaar(stap.id, Math.max(0,Math.min(4,p))); toon(); }},"Controleer"))),
+                klaar(stap.id, Math.max(0,Math.min(4,p))); toon(); }))),
     r.klaar?volgendeKnop():null);
 }
 
@@ -815,8 +854,8 @@ function toonMatch(stap){
     box.append(el("div",{class:"koppel"}, tegels, doelen));
     const compleet=Object.keys(r.koppel).length===d.paren.length;
     if(r.klaar) box.append(el("div",{class:"fb "+(r.punten===d.paren.length?"goed":"neutraal")},`${r.punten} van de ${d.paren.length} goed. Bij rood staat het juiste antwoord erachter.`));
-    else box.append(el("div",{class:"knoppen"}, el("button",{class:"knop",disabled:!compleet,onclick:()=>{
-      let p=0; for(const k in r.koppel) if(+k===r.koppel[k]) p++; klaar(stap.id,p); toon(); }},"Controleer")));
+    else box.append(el("div",{class:"knoppen"}, zekerKnop("Controleer",()=>{
+      let p=0; for(const k in r.koppel) if(+k===r.koppel[k]) p++; klaar(stap.id,p); toon(); },{disabled:!compleet})));
   }
   teken();
   put(stapinfo(stap), el("h2",{},d.titel), el("div",{class:"opdracht"}, el("p",{},d.vraag), box), r.klaar?volgendeKnop():null);
@@ -854,7 +893,7 @@ function toonOrder(stap){
   put(stapinfo(stap), el("h2",{},d.titel), el("div",{class:"opdracht"}, el("p",{},d.vraag),
     sorteerLijst(r.volgorde, k=>el("span",{},d.items[k]), {vast:r.klaar, opWijziging:()=>bewaar(), statusVan:r.klaar?(k,i)=>k===i?"goed":"fout":null}),
     r.klaar ? el("div",{class:"fb "+(r.punten===4?"goed":"neutraal")},`${r.punten} van de 4 op de goede plek. Juiste volgorde: 1302 · 14e eeuw · 1464 · 1517.`)
-            : el("div",{class:"knoppen"}, el("button",{class:"knop",onclick:()=>{ const p=r.volgorde.filter((k,i)=>k===i).length; klaar(stap.id,p); toon(); }},"Controleer"))),
+            : el("div",{class:"knoppen"}, zekerKnop("Controleer",()=>{ const p=r.volgorde.filter((k,i)=>k===i).length; klaar(stap.id,p); toon(); }))),
     r.klaar?volgendeKnop():null);
 }
 
@@ -880,7 +919,8 @@ function scoreBlok(wie, id, r){
     el("div",{class:"wegkijk"}, `${ander}, even niet meekijken! 🙈`),
     el("div",{class:"sliderrij"}, slider, waarde),
     el("div",{class:"schaal"}, el("span",{},"−5 woedend"), el("span",{},"0 neutraal"), el("span",{},"+5 dolblij")),
-    el("div",{class:"knoppen"}, el("button",{class:"knop "+wie,onclick:()=>{ r[wie]=v; r.fase=isW?"J":"Q"; bewaar(); toon(); }},`🔒 Score van ${pers} vastzetten`)));
+    el("div",{class:"knoppen"}, zekerKnop(`🔒 Score van ${pers} vastzetten`,()=>{ r[wie]=v; r.fase=isW?"J":"Q"; bewaar(); toon(); },
+      {cls:"knop "+wie, vraag:()=>`${teken(v)} vastzetten? Klik nog een keer`})));
   return blok;
 }
 function toonEvent(stap){
@@ -897,16 +937,25 @@ function toonEvent(stap){
     const opties=hussel(e.opties.map((o,i)=>({...o,i})), stap.id);
     const opd=el("div",{class:"opdracht"}, el("b",{},"Eerst de verklaring: "), el("span",{}, e.vraag));
     const box=el("div",{class:"opties"});
-    opties.forEach(o=>{
-      const gekozenFout=r.fout.includes(o.i), isGoed=r.qGoed&&o.goed;
-      const b=el("button",{class:"optie"+(gekozenFout?" fout":"")+(isGoed?" goed":""),disabled:r.qGoed||gekozenFout,onclick:()=>{
-        if(o.goed){ r.qGoed=true; r.qPunten=r.fout.length===0?3:r.fout.length===1?1:0; r.fase="R"; }
-        else r.fout.push(o.i);
-        bewaar(); toon(); }}, o.t);
-      box.append(b);
-      if(gekozenFout) box.append(el("div",{class:"fb fout"},"✗ "+o.fb));
-      if(isGoed) box.append(el("div",{class:"fb goed"},"✓ "+o.fb+` (+${r.qPunten})`));
-    });
+    let keuze=null;
+    const tekenOpties=()=>{
+      box.innerHTML="";
+      opties.forEach(o=>{
+        const gekozenFout=r.fout.includes(o.i), isGoed=r.qGoed&&o.goed;
+        box.append(el("button",{class:"optie"+(gekozenFout?" fout":"")+(isGoed?" goed":"")+(keuze===o.i?" gekozen":""),
+          disabled:r.qGoed||gekozenFout, onclick:()=>{ keuze=o.i; tekenOpties(); }}, o.t));
+        if(gekozenFout) box.append(el("div",{class:"fb fout"},"✗ "+o.fb));
+        if(isGoed) box.append(el("div",{class:"fb goed"},"✓ "+o.fb+` (+${r.qPunten})`));
+      });
+      if(!r.qGoed) box.append(el("div",{class:"knoppen"},
+        el("button",{class:"knop",disabled:keuze==null,onclick:()=>{
+          const o=e.opties[keuze];
+          if(o.goed){ r.qGoed=true; r.qPunten=r.fout.length===0?3:r.fout.length===1?1:0; r.fase="R"; }
+          else r.fout.push(keuze);
+          bewaar(); toon(); }},"✔ Dit is ons antwoord"),
+        el("span",{class:"klein"}, keuze==null?"Klik eerst een antwoord aan.":"Overleg even: weten jullie het zeker?")));
+    };
+    tekenOpties();
     opd.append(box);
     put(opd);
     if(r.fase==="Q") put(hintBlok(stap.id, e.hint));
@@ -936,7 +985,7 @@ function toonEvent(stap){
 function toonEnd(stap){
   const lv=LEVELS[stap.lv];
   if(!R(stap.id).klaar) klaar(stap.id,0);
-  const punten=STAPPEN.filter(s=>s.lv===stap.lv).reduce((t,s)=>t+(S.res[s.id]?.punten||0)-(S.res[s.id]?.hint?1:0),0);
+  const punten=STAPPEN.filter(s=>s.lv===stap.lv).reduce((t,s)=>t+netto(S.res[s.id]),0);
   const max=STAPPEN.filter(s=>s.lv===stap.lv).reduce((t,s)=>t+s.max,0);
   const lijst=el("div");
   put(
@@ -996,13 +1045,98 @@ function toonRank(stap){
           r.klaar?el("div",{class:"fb "+(inBand(r.volgorde.indexOf(k)+1,c.band)?"goed":"fout")}, (inBand(r.volgorde.indexOf(k)+1,c.band)?"✓ ":`✗ Beter op plaats ${c.band[0]===c.band[1]?c.band[0]:c.band[0]+"–"+c.band[1]}. `)+c.fb):null); },
         {vast:r.klaar, opWijziging:()=>bewaar(), statusVan:r.klaar?(k,i)=>inBand(i+1,d.steden[k].band)?"goed":"fout":null}),
       r.klaar ? el("div",{class:"fb "+(r.punten===5?"goed":"neutraal")},`${r.punten} van de 5 steden op een verdedigbare plek.`)
-              : el("div",{class:"knoppen"}, el("button",{class:"knop",onclick:()=>{
-                  const p=r.volgorde.filter((k,i)=>inBand(i+1,d.steden[k].band)).length; klaar(stap.id,p); toon(); }},"Ranking vastleggen"))),
+              : el("div",{class:"knoppen"}, zekerKnop("Ranking vastleggen",()=>{
+                  const p=r.volgorde.filter((k,i)=>inBand(i+1,d.steden[k].band)).length; klaar(stap.id,p); toon(); },{vraag:"Zeker van deze volgorde? Klik nog een keer"}))),
     r.klaar?volgendeKnop():null);
 }
 
 /* ===================== SCHRIJFOPDRACHT ===================== */
+/* Begrippen herkennen zonder AI: woordstammen, kleine tikfouten mogen (bij lange woorden),
+   alleen in echte zinnen (min. 5 woorden) en max. 3 begrippen per zin, zodat een opsomming niet telt. */
+const BEGRIP_MIN=4, BEGRIP_MAX_PUNTEN=5;
+const VERBANDWOORDEN=["omdat","doordat","waardoor","daardoor","hierdoor","zodat","want","daarom","dus","gevolg"];
+const normTekst = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function levenshtein(a,b){
+  const m=a.length,n=b.length, d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);
+  for(let j=1;j<=n;j++) d[0][j]=j;
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[m][n];
+}
+function woordPast(w,b){
+  if((b.exact||[]).includes(w)) return true;
+  return (b.stam||[]).some(s=> w.startsWith(s) || (s.length>=8 && w.length>=s.length-1 && levenshtein(w.slice(0,s.length),s)<=1));
+}
+function zinnenVan(tekst){ return normTekst(tekst).split(/[.!?;:\n]+/).map(z=>z.match(/[a-z]+/g)||[]).filter(w=>w.length>=5); }
+function analyseer(tekst, d){
+  const gevonden=[];
+  for(const woorden of zinnenVan(tekst)){
+    // een opsomming van begrippen is geen zin: er moeten ook minstens 4 'gewone' woorden in staan
+    if(woorden.filter(w=>!d.begrippen.some(b=>woordPast(w,b))).length<4) continue;
+    let inZin=0;
+    d.begrippen.forEach((b,i)=>{
+      if(gevonden.includes(i) || inZin>=3) return;
+      if(woorden.some(w=>woordPast(w,b))){ gevonden.push(i); inZin++; }
+    });
+  }
+  const alleWoorden=zinnenVan(tekst).flat();
+  const verbanden=alleWoorden.filter(w=>VERBANDWOORDEN.includes(w)).length;
+  return {gevonden, verband: verbanden>=2};
+}
+function toonWriteBegrippen(stap){
+  const d=stap.data, r=R(stap.id);
+  r.tekst ??= ""; r.hints ||= 0;
+  if(!r.hintVolgorde){ r.hintVolgorde=hussel(d.begrippen.map((_,i)=>i), stap.id+"h"); bewaar(); }
+  const status=el("div",{class:"klein",style:"margin-top:6px"});
+  const ta=el("textarea",{placeholder:"Schrijf hier jullie uitleg in hele zinnen…",disabled:r.ingeleverd,style:"min-height:190px",
+    oninput:e=>{ r.tekst=e.target.value; bewaar(); knop.disabled=r.tekst.trim().length<150; status.textContent=""; }});
+  ta.value=r.tekst;
+  const knop=zekerKnop("Inleveren: laat de app nakijken",()=>{
+      const a=analyseer(r.tekst,d);
+      r.gevonden=a.gevonden; r.verband=a.verband; r.ingeleverd=true;
+      klaar(stap.id, Math.min(BEGRIP_MAX_PUNTEN,a.gevonden.length)+(a.verband?1:0)); toon(); },
+    {disabled:r.tekst.trim().length<150, vraag:()=>{
+      const n=analyseer(r.tekst,d).gevonden.length;
+      status.innerHTML = n<BEGRIP_MIN
+        ? `⚠️ De app herkent nu pas <b>${n}</b> vakbegrip${n===1?"":"pen"}; jullie moeten er minimaal ${BEGRIP_MIN} gebruiken. Nog aanvullen? Of klik nog een keer om toch in te leveren.`
+        : `De app herkent <b>${n}</b> vakbegrippen. Na inleveren kun je niets meer aanpassen.`;
+      return "Zeker inleveren? Klik nog een keer"; }});
+  // hints: omschrijving van een begrip, zonder de naam
+  const hintBox=el("div",{class:"hintlijst"});
+  const tekenHints=()=>{
+    hintBox.innerHTML="";
+    r.hintVolgorde.slice(0,r.hints).forEach((bi,n)=>hintBox.append(el("div",{class:"hint"},
+      `💡 Begrip ${n+1}: „${d.begrippen[bi].omschr}” `, r.ingeleverd?el("b",{},"→ "+d.begrippen[bi].naam):el("i",{},"Welk begrip is dit?"))));
+    if(!r.ingeleverd && r.hints<d.begrippen.length)
+      hintBox.append(zekerKnop(`💡 Hint: omschrijving van een begrip (kost 1 punt)${r.hints?` · al ${r.hints} gebruikt`:""}`,
+        ()=>{ r.hints++; bewaar(); updateBalk(); tekenHints(); },{cls:"hintknop",vraag:"Hint kost 1 punt. Klik nog een keer"}));
+  };
+  tekenHints();
+  put(stapinfo(stap), el("h2",{},d.titel),
+    el("div",{class:"opdracht"}, el("p",{html:d.vraag}),
+      el("div",{class:"kaart klein",style:"margin:8px 0"},
+        el("b",{},`Gebruik minimaal ${BEGRIP_MIN} vakbegrippen uit de syllabus. `),
+        `Welke begrippen dat zijn, zeggen we niet: dat moeten jullie zelf ophalen. De app herkent ${d.begrippen.length} begrippen die bij deze vraag passen. `,
+        el("br"), `Punten: 1 per herkend begrip (max. ${BEGRIP_MAX_PUNTEN}) + 1 als jullie verbanden leggen met woorden als ‘omdat’, ‘waardoor’ of ‘daardoor’. Alleen begrippen in hele zinnen tellen; een opsomming niet.`),
+      ta, status,
+      r.ingeleverd?null:el("div",{class:"knoppen"}, knop, el("span",{class:"klein"},"Minstens een paar zinnen (150 tekens).")),
+      hintBox));
+  if(r.ingeleverd){
+    const n=r.gevonden.length;
+    put(el("h3",{},"Nagekeken door de app"),
+      el("div",{class:"fb "+(n>=BEGRIP_MIN?"goed":"neutraal")},
+        `${n} van de ${d.begrippen.length} begrippen herkend (${Math.min(n,BEGRIP_MAX_PUNTEN)} p)`+
+        (n<BEGRIP_MIN?` — minder dan het minimum van ${BEGRIP_MIN}.`:".")+
+        (r.verband?" Verbanden gelegd (+1 p).":" Weinig verbandwoorden zoals ‘omdat’ of ‘waardoor’ (0 p).")+
+        ` Totaal: ${r.punten} van de 6 punten.`),
+      el("div",{}, d.begrippen.map((b,i)=>el("div",{class:"begrip"+(r.gevonden.includes(i)?" ja":"")},
+        el("span",{}, r.gevonden.includes(i)?"✓":"○"), el("b",{},b.naam), el("span",{}, b.omschr)))),
+      el("p",{class:"klein",style:"margin-top:8px"},"Let op: de app ziet óf jullie een begrip gebruiken, niet of jullie het helemaal goed uitleggen. Vergelijk jullie tekst daarom zelf met het modelantwoord: staat het verband er ook in?"),
+      el("h3",{},"Modelantwoord"), el("div",{class:"model",html:d.model}),
+      volgendeKnop());
+  }
+}
 function toonWrite(stap){
+  if(stap.data.begrippen) return toonWriteBegrippen(stap);
   const d=stap.data, r=R(stap.id);
   r.tekst ??= ""; r.vinkjes ||= d.criteria.map(()=>false);
   const extra = stap.id==="s1" && S.res.r1?.klaar && S.res.r2?.klaar
@@ -1011,7 +1145,8 @@ function toonWrite(stap){
     : null;
   const ta=el("textarea",{placeholder:"Schrijf hier jullie antwoord…",disabled:r.ingeleverd,oninput:e=>{ r.tekst=e.target.value; bewaar(); knop.disabled=r.tekst.trim().length<40; }});
   ta.value=r.tekst;
-  const knop=el("button",{class:"knop",disabled:r.tekst.trim().length<40,onclick:()=>{ r.ingeleverd=true; bewaar(); toon(); }},"Inleveren en modelantwoord bekijken");
+  const knop=zekerKnop("Inleveren en modelantwoord bekijken",()=>{ r.ingeleverd=true; bewaar(); toon(); },
+    {disabled:r.tekst.trim().length<40, vraag:"Daarna kun je niets meer aanpassen. Klik nog een keer"});
   put(stapinfo(stap), el("h2",{},d.titel), extra,
     el("div",{class:"opdracht"}, el("p",{html:d.vraag}), ta,
       r.ingeleverd?null:el("div",{class:"knoppen"}, knop, el("span",{class:"klein"},"Minstens een paar zinnen; het modelantwoord verschijnt pas daarna."))));
@@ -1021,7 +1156,7 @@ function toonWrite(stap){
       el("div",{}, d.criteria.map((c,i)=>el("label",{class:"criterium"},
         el("input",{type:"checkbox",checked:r.vinkjes[i],disabled:r.klaar,onchange:e=>{ r.vinkjes[i]=e.target.checked; bewaar(); }}), el("span",{},c)))),
       r.klaar ? el("div",{class:"fb goed"},`Nagekeken: ${r.punten} van de 6 punten.`) :
-        el("div",{class:"knoppen"}, el("button",{class:"knop",onclick:()=>{ klaar(stap.id, r.vinkjes.filter(Boolean).length*2); toon(); }},"Nakijken klaar")),
+        el("div",{class:"knoppen"}, zekerKnop("Nakijken klaar",()=>{ klaar(stap.id, r.vinkjes.filter(Boolean).length*2); toon(); })),
       r.klaar?volgendeKnop():null);
   }
 }
@@ -1032,15 +1167,34 @@ function toonGraph(stap){
   put(stapinfo(stap), el("h2",{},"De levenslijn compleet"),
     el("p",{},"Hier zijn de twee levenslijnen die jullie hebben getekend. De gekleurde balkjes laten de historisch plausibele zone per personage zien."),
     grafiekSVG({tot:5, banden:true}), legenda(true));
+  put(el("p",{class:"klein"},"Eerste keer goed: 2 punten. Fout? Dan krijg je een hint en één herkansing (1 punt)."));
   GRAFIEKVRAGEN.forEach(q=>{
-    const a=r.antw[q.id];
-    put(el("div",{class:"opdracht"}, el("b",{},q.vraag),
-      el("div",{class:"jaarknoppen"}, EV.map(e=>el("button",{
-        class: a? (e.id===a.keuze?(a.goed?"goed":"fout"):(a&&!a.goed&&q.goed.includes(e.id)?"goed":"")) : "",
-        disabled:!!a, onclick:()=>{ r.antw[q.id]={keuze:e.id, goed:q.goed.includes(e.id)}; bewaar();
-          if(GRAFIEKVRAGEN.every(g=>r.antw[g.id])) klaar(stap.id, GRAFIEKVRAGEN.filter(g=>r.antw[g.id].goed).length*2);
-          toon(); }}, `${e.jaar} ${e.kort}`))),
-      a ? el("div",{class:"fb "+(a.goed?"goed":"fout")}, (a.goed?"✓ (+2) ":"✗ ")+q.uitleg) : null));
+    const a=(r.antw[q.id] ||= {pogingen:[]});
+    let keuze=null;
+    const blok=el("div",{class:"opdracht"});
+    const teken=()=>{
+      blok.innerHTML="";
+      blok.append(el("b",{},q.vraag));
+      blok.append(el("div",{class:"jaarknoppen"}, EV.map(e=>{
+        const gekozen=a.pogingen.includes(e.id), juist=q.goed.includes(e.id);
+        const cls = gekozen&&!juist ? "fout" : (gekozen&&juist) || (a.af&&!a.goed&&juist) ? "goed" : keuze===e.id ? "gekozen" : "";
+        return el("button",{class:cls, disabled:a.af||gekozen, onclick:()=>{ keuze=e.id; teken(); }}, `${e.jaar} ${e.kort}`);
+      })));
+      if(a.af) blok.append(el("div",{class:"fb "+(a.goed?"goed":"fout")}, (a.goed?`✓ (+${a.punten}) `:"✗ Ook de herkansing was niet goed. ")+q.uitleg));
+      else {
+        if(a.pogingen.length) blok.append(el("div",{class:"fb fout"},"✗ Niet goed. "+q.hint+" Herkansing: kies nog één keer (1 punt)."));
+        blok.append(el("div",{class:"knoppen"},
+          el("button",{class:"knop",disabled:!keuze,onclick:()=>{
+            a.pogingen.push(keuze);
+            if(q.goed.includes(keuze)){ a.goed=true; a.af=true; a.punten=a.pogingen.length===1?2:1; }
+            else if(a.pogingen.length>=2){ a.goed=false; a.af=true; a.punten=0; }
+            bewaar();
+            if(GRAFIEKVRAGEN.every(g=>r.antw[g.id]?.af)){ klaar(stap.id, GRAFIEKVRAGEN.reduce((t,g)=>t+r.antw[g.id].punten,0)); toon(); }
+            else { keuze=null; teken(); } }},"✔ Dit is ons antwoord"),
+          el("span",{class:"klein"}, keuze?"Kijk nog even in de grafiek: zeker weten?":"Klik eerst een gebeurtenis aan.")));
+      }
+    };
+    teken(); put(blok);
   });
   if(r.klaar) put(volgendeKnop());
 }
@@ -1048,21 +1202,39 @@ function toonGraph(stap){
 /* ===================== FINALE: KENMERKENDE ASPECTEN ===================== */
 function toonKA(stap){
   const r=R(stap.id); r.keuze ||= {};
+  // r.eerst: na de eerste controle {code: goed?}; daarna mogen alleen de foute rijen opnieuw (herkansing)
+  const isGoed=k=>k.goed.includes(r.keuze[k.code]);
+  const herkansing=!!r.eerst && !r.klaar;
   const rijen=KA.map(k=>{
-    const sel=el("select",{disabled:r.klaar,onchange:e=>{ r.keuze[k.code]=e.target.value; bewaar(); knop.disabled=KA.some(x=>!r.keuze[x.code]); }},
+    const eersteGoed=r.eerst?.[k.code];
+    const open = !r.klaar && !eersteGoed;
+    const sel=el("select",{disabled:!open,onchange:e=>{ r.keuze[k.code]=e.target.value; bewaar(); knop.disabled=KA.some(x=>!r.keuze[x.code]); }},
       el("option",{value:""},"— kies een gebeurtenis —"), EV.map(e=>el("option",{value:e.id,selected:r.keuze[k.code]===e.id},`${e.jaar} · ${e.kort}`)));
-    const ok=r.klaar && k.goed.includes(r.keuze[k.code]);
-    return el("div",{class:"karij"+(r.klaar?(ok?" goed":" fout"):"")},
-      el("div",{}, el("span",{class:"kacode"},k.code), k.t,
-        r.klaar&&!ok?el("div",{class:"fb fout"},"Bijvoorbeeld: "+k.goed.map(id=>EV[EVI[id]].jaar+" "+EV[EVI[id]].kort).join(" of ")):null),
-      sel);
+    let cls="", fb=null;
+    if(r.klaar){
+      const ok=isGoed(k); cls=ok?" goed":" fout";
+      fb = ok ? el("div",{class:"fb goed"}, eersteGoed?"✓ Goed (+2)":"✓ Goed bij de herkansing (+1)")
+              : el("div",{class:"fb fout"},"Bijvoorbeeld: "+k.goed.map(id=>EV[EVI[id]].jaar+" "+EV[EVI[id]].kort).join(" of "));
+    } else if(r.eerst){
+      cls = eersteGoed?" goed":" fout";
+      fb = eersteGoed ? el("div",{class:"fb goed"},"✓ Goed (+2)") : el("div",{class:"fb fout"},"✗ Niet goed. "+k.hint+" Kies opnieuw.");
+    }
+    return el("div",{class:"karij"+cls}, el("div",{}, el("span",{class:"kacode"},k.code), k.t, fb), sel);
   });
-  const knop=el("button",{class:"knop",disabled:KA.some(x=>!r.keuze[x.code]),onclick:()=>{
-    klaar(stap.id, KA.filter(k=>k.goed.includes(r.keuze[k.code])).length); toon(); }},"Controleer");
+  const knop=zekerKnop(herkansing?"Herkansing controleren":"Controleer",()=>{
+    if(!r.eerst){
+      r.eerst=Object.fromEntries(KA.map(k=>[k.code,isGoed(k)]));
+      if(KA.every(k=>r.eerst[k.code])) klaar(stap.id, KA.length*2); else bewaar();
+    } else klaar(stap.id, KA.reduce((t,k)=>t+(r.eerst[k.code]?2:isGoed(k)?1:0),0));
+    toon(); },{disabled:KA.some(x=>!r.keuze[x.code])});
   put(stapinfo(stap), el("h2",{},"Kenmerkende aspecten koppelen"),
-    el("p",{},"Op het examen moet je gebeurtenissen kunnen koppelen aan kenmerkende aspecten. Kies bij elk aspect een gebeurtenis uit jullie levenslijn die er goed bij past. Een gebeurtenis mag vaker gebruikt worden."),
+    el("p",{},"Op het examen moet je gebeurtenissen kunnen koppelen aan kenmerkende aspecten. Kies bij elk aspect een gebeurtenis uit jullie levenslijn die er goed bij past."),
+    el("div",{class:"kaart"}, "ℹ️ ", el("b",{},"Je mag dezelfde gebeurtenis vaker kiezen."),
+      " Eén gebeurtenis kan bij twee of zelfs drie kenmerkende aspecten passen. Twee keer (of vaker) dezelfde gebeurtenis kiezen is dus geen fout.",
+      el("div",{class:"klein",style:"margin-top:4px"},"Eerste keer goed: 2 punten per aspect. Fout? Dan krijg je een hint en één herkansing (1 punt).")),
+    herkansing ? el("div",{class:"fb neutraal"},"🔁 Herkansing: verbeter de rode rijen en controleer opnieuw.") : null,
     el("div",{}, rijen),
-    r.klaar ? el("div",{class:"fb "+(r.punten===KA.length?"goed":"neutraal")},`${r.punten} van de ${KA.length} goed.`) : el("div",{class:"knoppen"}, knop),
+    r.klaar ? el("div",{class:"fb "+(r.punten===KA.length*2?"goed":"neutraal")},`${r.punten} van de ${KA.length*2} punten.`) : el("div",{class:"knoppen"}, knop),
     r.klaar?volgendeKnop():null);
 }
 
@@ -1074,7 +1246,10 @@ function toonOverzicht(stap){
   const schrijf=["s1","s2","s3"].map(id=>{ const d=SCHRIJF[id], r=S.res[id]||{};
     return el("div",{style:"margin-bottom:14px"}, el("b",{},d.titel+` (${r.punten||0}/6)`),
       el("p",{style:"white-space:pre-wrap;margin:4px 0;background:#fff;border:1px solid var(--lijn);border-radius:4px;padding:8px 10px"}, r.tekst||"—"),
-      el("ul",{class:"klein",style:"margin:0"}, d.criteria.map((c,i)=>el("li",{},(r.vinkjes&&r.vinkjes[i]?"✓ ":"✗ ")+c)))); });
+      d.begrippen
+        ? el("p",{class:"klein",style:"margin:0"}, "Herkende begrippen: "+((r.gevonden||[]).map(i=>d.begrippen[i].naam).join(", ")||"geen")+
+            ` · verbanden: ${r.verband?"ja":"nee"} · hints: ${r.hints||0}`)
+        : el("ul",{class:"klein",style:"margin:0"}, d.criteria.map((c,i)=>el("li",{},(r.vinkjes&&r.vinkjes[i]?"✓ ":"✗ ")+c)))); });
   put(
     el("h1",{},"De stadskroniek is af"),
     el("p",{class:"ondertitel"},`${namen()} · ${klasLabel(S.klas)} · ${new Date(S.eind).toLocaleDateString("nl-NL")}`),
